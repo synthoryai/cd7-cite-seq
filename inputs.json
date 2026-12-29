@@ -1,0 +1,50 @@
+{
+  "GEO": {
+    "uri": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE314nnn/GSE314416/suppl/GSE314416_RAW.tar",
+    "file": "GSE314416_RAW.tar",
+    "bytes": 1251246080,
+    "sha256": "c51185778c5d0deb78fea77b68951e53aa9d1a8611ce566e8c1c7a707ba9bd8d"
+  },
+  "Mule2024_ZIP_entry": {
+    "uri": "https://zenodo.org/records/10546916/files/flu_single_cell_data_2023_11_05.zip?download=1",
+    "byte_range": "2878974-765392953",
+    "bytes": 762513980,
+    "sha256": "120c9fcc0c56c0654cc929a11efcbae49ad6639982b819afa62415ff2a8642c9"
+  },
+  "Mule2024_ZIP_directory": {
+    "uri": "https://zenodo.org/records/10546916/files/flu_single_cell_data_2023_11_05.zip?download=1",
+    "byte_range": "-131072",
+    "bytes": 131072,
+    "sha256": "51786ba54fb33d5b6b34abed614b34ce9eea485dd7707f0475354acf65dc8db4"
+  },
+  "Mule2024_decoded": {
+    "path_in_zip": "flu_single_cell_data_2023_11_05/data/flu_vacc_CITEseq_combinedassay.h5Seurat",
+    "bytes": 851771360,
+    "sha256": "6b57c2b2bbd907eba322dbfafb546e9672781af10ed9fef468992fde24b0343b",
+    "publisher_crc32": 720494602
+  },
+  "Stephenson": {
+    "file": "stephenson-verified-source.h5ad",
+    "bytes": 7187322881,
+    "md5": "add2501947c585ea6b6ef7429e4bd9f2",
+    "sha256": "ec48f328f2e884c23376c8aa1f26041e11625762be5c30b0bd0869aa8bb1a334",
+    "etag": "\"339e5fe706a9efc6602fbe045ed8cbf0-457\"",
+    "source": "https://covid19.cog.sanger.ac.uk/submissions/release1/haniffa21.processed.h5ad",
+    "checksum_source": "https://www.covid19cellatlas.org/index.patient.html"
+  },
+  "GSE314416_cell_metadata_followup.rds": {
+    "uri": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE314nnn/GSE314416/suppl/GSE314416_cell_metadata_followup.rds",
+    "bytes": 1951773,
+    "sha256": "a8351a436154b79077c1cc3ba1f395956693bee33c350c7b41a2e120f13c8d3c"
+  },
+  "GSE314416_TotalSeqC_feature_ref.csv.gz": {
+    "uri": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE314nnn/GSE314416/suppl/GSE314416_TotalSeqC_feature_ref.csv.gz",
+    "bytes": 3681,
+    "sha256": "f19dff57a5cf3ce0a25e0082318e0f0bdb3425a7e984c1bf37c08df5034ee020"
+  },
+  "GSE314416_cell_metadata_baseline.rds": {
+    "uri": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE314nnn/GSE314416/suppl/GSE314416_cell_metadata_baseline.rds",
+    "bytes": 4379944,
+    "sha256": "b3bcc09be7ad3b96c52fec54133fd39e00482da66efc9e51da60bca9d666036c"
+  }
+}

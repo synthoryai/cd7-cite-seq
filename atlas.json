@@ -1,0 +1,134 @@
+{
+  "037f3bdf45ba112b6d106233baf01560826c3df2522f83a1eeebd04432bc3f97": {
+    "donor": "e60a4b03b7f3c7f74669ea80d0a1de4e1cd5748bf78ee5153e42d3b29457e548",
+    "n_annotated": 7100,
+    "patient": "037f3bdf45ba112b6d106233baf01560826c3df2522f83a1eeebd04432bc3f97",
+    "site": "Ncl"
+  },
+  "0d178b50089b0c9fbc00a3261c309e783fcad8aaf7cbf38bc673ad8757af2c52": {
+    "donor": "00342f3e35fa62f9862dc386c100272550b6c3511775b90b3fac03e7680c4780",
+    "n_annotated": 3408,
+    "patient": "00342f3e35fa62f9862dc386c100272550b6c3511775b90b3fac03e7680c4780",
+    "site": "Cambridge"
+  },
+  "1214dfc420c5203de02670584c273f84f8aca549c401f152c82c91d535523909": {
+    "donor": "ead88f03a9c3cfdb4d407b66dbb9fe6d0e0d51c503151836a9e3b994c94fc87e",
+    "n_annotated": 3217,
+    "patient": "1214dfc420c5203de02670584c273f84f8aca549c401f152c82c91d535523909",
+    "site": "Ncl"
+  },
+  "4b3f249f7ffff9ae926602b1ebb7cc4dc3c70d6b612904170f291306d08670b9": {
+    "donor": "1e8f9698a0655096a8cd7564fe7c18460c0b87b5c930df56df03ba1f447d55a6",
+    "n_annotated": 1466,
+    "patient": "1e8f9698a0655096a8cd7564fe7c18460c0b87b5c930df56df03ba1f447d55a6",
+    "site": "Cambridge"
+  },
+  "53e002f0eb6cb81ceecec758b8a6f6aea378cc90dae27f89e8b0a0820b20650c": {
+    "donor": "70875565b15e8802a5e2beacd3990f86e3025390eeec1cc41dbb47e0d7baab72",
+    "n_annotated": 1719,
+    "patient": "70875565b15e8802a5e2beacd3990f86e3025390eeec1cc41dbb47e0d7baab72",
+    "site": "Cambridge"
+  },
+  "5863c7baba3c16a209e1fc78063c10b14d4644bd4c730e7cf53c770ca3fae3f1": {
+    "donor": "b3c171553b6cb6468bf8897aa13cff32dc1a5d1ffa126a1d5e88b3f98b03f38f",
+    "n_annotated": 4316,
+    "patient": "5863c7baba3c16a209e1fc78063c10b14d4644bd4c730e7cf53c770ca3fae3f1",
+    "site": "Ncl"
+  },
+  "5cd950f595d3c5d378471b6f45626c2304deda4b5441cc647bdbb63b6d415121": {
+    "donor": "25fc1e42363f757232ab1e86bd7829376e164baf1a21502a573edfc336214452",
+    "n_annotated": 5655,
+    "patient": "5cd950f595d3c5d378471b6f45626c2304deda4b5441cc647bdbb63b6d415121",
+    "site": "Ncl"
+  },
+  "64dfa3734d96058d569145751e21822c79ccf49256727d4b1bce3a2923925f65": {
+    "donor": "cd3d686676cb9eb576d0d43ab949a23c0ea2564a770c0dc27a88f5bfb0907b2f",
+    "n_annotated": 634,
+    "patient": "cd3d686676cb9eb576d0d43ab949a23c0ea2564a770c0dc27a88f5bfb0907b2f",
+    "site": "Cambridge"
+  },
+  "73a37a5cd878b690a6a26cdf95b65419c0bb26e51dfefe33ab574572f12c14fe": {
+    "donor": "81838d138136b05822ccf79b367c2714ca21725a27f704ee33461d1986300184",
+    "n_annotated": 1905,
+    "patient": "81838d138136b05822ccf79b367c2714ca21725a27f704ee33461d1986300184",
+    "site": "Cambridge"
+  },
+  "7e7310f3f4494250b90bc1689530335d7ab79f321640f20a256ed9becc65de89": {
+    "donor": "8d76655eda11b3bc541ae86cae29aa17e42f33ab7303e4d2f3f8cd7a92aa74df",
+    "n_annotated": 1285,
+    "patient": "8d76655eda11b3bc541ae86cae29aa17e42f33ab7303e4d2f3f8cd7a92aa74df",
+    "site": "Cambridge"
+  },
+  "87bf1fb0018f27f1921bb186033af401c1520d8b99ee94158391b2111022df49": {
+    "donor": "8d76655eda11b3bc541ae86cae29aa17e42f33ab7303e4d2f3f8cd7a92aa74df",
+    "n_annotated": 2599,
+    "patient": "8d76655eda11b3bc541ae86cae29aa17e42f33ab7303e4d2f3f8cd7a92aa74df",
+    "site": "Cambridge"
+  },
+  "8b9ce5a81dc33d7fa68dd89d6bbd9c6fd5a83a8826f25936a50b545179d102a4": {
+    "donor": "8cba19a03a813da1ba8d9537d24f9bf89b6a23a14ac207a7285170f7aa07376d",
+    "n_annotated": 12081,
+    "patient": "8b9ce5a81dc33d7fa68dd89d6bbd9c6fd5a83a8826f25936a50b545179d102a4",
+    "site": "Ncl"
+  },
+  "93616c36ab1c58f0f54fc4b1cd2c07541e93bebb3a1083dc96b6d04b6b8ebb33": {
+    "donor": "0ad1a71b9e373f64dc5d23261d7229832d60e57b8a3071b64e9d9d3d3947f5b0",
+    "n_annotated": 2223,
+    "patient": "93616c36ab1c58f0f54fc4b1cd2c07541e93bebb3a1083dc96b6d04b6b8ebb33",
+    "site": "Ncl"
+  },
+  "a240636c08328a13ec4d8c96ab8bc61828d00f5d1824e21149e645b11180a13f": {
+    "donor": "c4500e3999c46f7cee78c0d980fab5ee09e48333ae19a0b6e16d24f8841d3e35",
+    "n_annotated": 6853,
+    "patient": "c4500e3999c46f7cee78c0d980fab5ee09e48333ae19a0b6e16d24f8841d3e35",
+    "site": "Cambridge"
+  },
+  "a62ac911ae6cfe6da655762c4f68f7a0f2d5e42bd926ce0b5c69a55d49715fa4": {
+    "donor": "16881369013d8c89a958938721dc16695ec71d577e0c28ea92eec5e876ce903a",
+    "n_annotated": 2958,
+    "patient": "16881369013d8c89a958938721dc16695ec71d577e0c28ea92eec5e876ce903a",
+    "site": "Cambridge"
+  },
+  "a64699eceebb5302224b6e276aaaf91a6c995f8adb4af2432594dacaa5d0ed51": {
+    "donor": "a406587134f3ec2ce7f138fbfb96952bb32652d9ab725430d6d8eb9e55ea7d2e",
+    "n_annotated": 1940,
+    "patient": "a406587134f3ec2ce7f138fbfb96952bb32652d9ab725430d6d8eb9e55ea7d2e",
+    "site": "Cambridge"
+  },
+  "cb8807b6d727decb11d9157f6c05d421980cd2264ce604fe03309e769775fc8b": {
+    "donor": "330d132b11b6dd586b29b5c0cdb7b2708915ffee2ac6ed947b1d76e9e3fdb94b",
+    "n_annotated": 2924,
+    "patient": "330d132b11b6dd586b29b5c0cdb7b2708915ffee2ac6ed947b1d76e9e3fdb94b",
+    "site": "Cambridge"
+  },
+  "e38a3ca0e08ba6522e48766dac024fc42d7f17f330a5663f763503a2b5695b29": {
+    "donor": "2bff980e384a35cd8f79c74cd5bec7efd35477fb9ff84e1f7f8316f5a85400c8",
+    "n_annotated": 6896,
+    "patient": "e38a3ca0e08ba6522e48766dac024fc42d7f17f330a5663f763503a2b5695b29",
+    "site": "Ncl"
+  },
+  "e45452e8c2d567116bba59321166cf92d9c3f54f572ef75ef5fca5eb946dec81": {
+    "donor": "aef0495b5e0548470e773d279a119e49e27e73fcf08579d225f3f70f3c56c0fe",
+    "n_annotated": 8004,
+    "patient": "e45452e8c2d567116bba59321166cf92d9c3f54f572ef75ef5fca5eb946dec81",
+    "site": "Ncl"
+  },
+  "e48fb7ed6c231cf6662b5e149eb605731bb427760074a6c95126e30a8d190755": {
+    "donor": "8e371335a371f3d038bc943ae414bc4ee3bd44139817e1060a6905189d047a79",
+    "n_annotated": 6932,
+    "patient": "e48fb7ed6c231cf6662b5e149eb605731bb427760074a6c95126e30a8d190755",
+    "site": "Ncl"
+  },
+  "ee6e3c81302035c977f4a22aecbee4cd7db62be4bea75d78e0624320543e8a9c": {
+    "donor": "6057786f050f500f43f1b0172fabab42cbe660144460a531592134c06b8cc7d6",
+    "n_annotated": 2622,
+    "patient": "6057786f050f500f43f1b0172fabab42cbe660144460a531592134c06b8cc7d6",
+    "site": "Cambridge"
+  },
+  "f47490dc316a6aac6ddd043eda72968d280c6a1dafc7dbe16bfdaa330b3a3bb0": {
+    "donor": "583068c259f4b8b73e4f10245dcbe94c2f676cf2de74be1565d3dd0d9476b195",
+    "n_annotated": 7016,
+    "patient": "f47490dc316a6aac6ddd043eda72968d280c6a1dafc7dbe16bfdaa330b3a3bb0",
+    "site": "Ncl"
+  }
+}

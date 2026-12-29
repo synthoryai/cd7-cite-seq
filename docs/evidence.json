@@ -1,0 +1,271 @@
+{
+  "CD8.EM": {
+    "belowMargin": 6,
+    "df": 17.0,
+    "high": -0.098966187926,
+    "low": -0.37464185696,
+    "mean": -0.23680402245,
+    "n": 18,
+    "negative": 14
+  },
+  "CD8.TE": {
+    "belowMargin": 12,
+    "df": 14.0,
+    "high": -0.38250907173,
+    "low": -0.78934150892,
+    "mean": -0.58592529033,
+    "n": 15,
+    "negative": 15
+  },
+  "Cambridge": {
+    "adjusted": {
+      "belowMargin": 9,
+      "df": 10.0,
+      "high": -0.29312589244,
+      "low": -0.73836056759,
+      "mean": -0.51574323002,
+      "n": 11,
+      "negative": 10
+    },
+    "atlasCD8_0": 0.69032563819,
+    "atlasCD8_1": 0.60660134789,
+    "atlasEffector": 0.45210569855,
+    "cells": [
+      1935,
+      1994
+    ],
+    "depth": {
+      "belowMargin": 8,
+      "df": 10.0,
+      "high": -0.28338056524,
+      "low": -0.75101753219,
+      "mean": -0.51719904871,
+      "n": 11,
+      "negative": 10
+    },
+    "positiveRNA0": 0.79268455759,
+    "positiveRNA1": 0.69290095124,
+    "zeroADT0": 0.01607453476,
+    "zeroADT1": 0.03649607208
+  },
+  "GSE314416": {
+    "adjusted": {
+      "belowMargin": 17,
+      "df": 16.0,
+      "high": -0.73150911091,
+      "low": -1.0113151244,
+      "mean": -0.87141211765,
+      "n": 17,
+      "negative": 17
+    },
+    "candidates": 17,
+    "cells": [
+      5947,
+      5778
+    ],
+    "depth": {
+      "belowMargin": 17,
+      "df": 16.0,
+      "high": -0.75554938121,
+      "low": -1.0604130327,
+      "mean": -0.90798120695,
+      "n": 17,
+      "negative": 17
+    },
+    "observations": 85045
+  },
+  "H1N1": {
+    "adjusted": {
+      "belowMargin": 14,
+      "df": 13.0,
+      "high": -0.54227056665,
+      "low": -0.77210762356,
+      "mean": -0.6571890951,
+      "n": 14,
+      "negative": 14
+    },
+    "cells": [
+      657,
+      699
+    ],
+    "depth": {
+      "belowMargin": 13,
+      "df": 13.0,
+      "high": -0.53521834423,
+      "low": -0.76718725357,
+      "mean": -0.6512027989,
+      "n": 14,
+      "negative": 14
+    }
+  },
+  "H5N1": {
+    "adjusted": {
+      "belowMargin": 5,
+      "df": 4.0,
+      "high": -0.37288763181,
+      "low": -1.0108176399,
+      "mean": -0.69185263586,
+      "n": 5,
+      "negative": 5
+    },
+    "cells": [
+      432,
+      283
+    ],
+    "depth": {
+      "belowMargin": 5,
+      "df": 4.0,
+      "high": -0.38913382327,
+      "low": -1.0205989613,
+      "mean": -0.70486639226,
+      "n": 5,
+      "negative": 5
+    }
+  },
+  "Mule": {
+    "adjusted": {
+      "belowMargin": 19,
+      "df": 18.0,
+      "high": -0.56576128157,
+      "low": -0.76686087746,
+      "mean": -0.66631107951,
+      "n": 19,
+      "negative": 19
+    },
+    "candidates": 25,
+    "cells": [
+      1089,
+      982
+    ],
+    "depth": {
+      "belowMargin": 18,
+      "df": 18.0,
+      "high": -0.56410606736,
+      "low": -0.76654352695,
+      "mean": -0.66532479715,
+      "n": 19,
+      "negative": 19
+    },
+    "observations": 75181
+  },
+  "Ncl": {
+    "adjusted": {
+      "belowMargin": 1,
+      "df": 9.0,
+      "high": -0.077003416208,
+      "low": -0.30079551887,
+      "mean": -0.18889946754,
+      "n": 10,
+      "negative": 9
+    },
+    "atlasCD8_0": 0.83717171751,
+    "atlasCD8_1": 0.71961463618,
+    "atlasEffector": 0.62050765487,
+    "cells": [
+      2805,
+      7076
+    ],
+    "depth": {
+      "belowMargin": 3,
+      "df": 9.0,
+      "high": -0.091428675977,
+      "low": -0.32765000499,
+      "mean": -0.20953934049,
+      "n": 10,
+      "negative": 9
+    },
+    "positiveRNA0": 0.85663553496,
+    "positiveRNA1": 0.71725005744,
+    "zeroADT0": 0.35197063054,
+    "zeroADT1": 0.47269049111
+  },
+  "Stephenson": {
+    "adjusted": {
+      "belowMargin": 10,
+      "df": 20.0,
+      "high": -0.22062375628,
+      "low": -0.49958292997,
+      "mean": -0.36010334312,
+      "n": 21,
+      "negative": 19
+    },
+    "atlasCD8_0": 0.76025234263,
+    "atlasCD8_1": 0.66041719946,
+    "atlasEffector": 0.53229710632,
+    "candidates": 21,
+    "cells": [
+      4740,
+      9070
+    ],
+    "depth": {
+      "belowMargin": 11,
+      "df": 20.0,
+      "high": -0.22846916333,
+      "low": -0.51291968816,
+      "mean": -0.37069442575,
+      "n": 21,
+      "negative": 19
+    },
+    "observations": 93753,
+    "positiveRNA0": 0.82313740396,
+    "positiveRNA1": 0.70449576372,
+    "zeroADT0": 0.17602505656,
+    "zeroADT1": 0.24420770019
+  },
+  "decision": {
+    "joint": "supported",
+    "negative": 55,
+    "third": "inconclusive"
+  },
+  "emptyBaselineLibraries": 28,
+  "joint": {
+    "adjusted": {
+      "belowMargin": 36,
+      "df": 31.74816013,
+      "high": -0.68142647336,
+      "low": -0.84490222169,
+      "mean": -0.76316434752,
+      "n": 36,
+      "negative": 36
+    },
+    "depth": {
+      "belowMargin": 35,
+      "df": 30.461557092,
+      "high": -0.69333319302,
+      "low": -0.86649189943,
+      "mean": -0.77991254623,
+      "n": 36,
+      "negative": 36
+    }
+  },
+  "matched": {
+    "CD8.EM": {
+      "belowMargin": 5,
+      "df": 13.0,
+      "high": -0.089949340779,
+      "low": -0.38320444062,
+      "mean": -0.2365768907,
+      "n": 14,
+      "negative": 12
+    },
+    "CD8.TE": {
+      "belowMargin": 11,
+      "df": 13.0,
+      "high": -0.34817956957,
+      "low": -0.77115786947,
+      "mean": -0.55966871952,
+      "n": 14,
+      "negative": 14
+    },
+    "moreNegative": 14
+  },
+  "one": {
+    "belowMargin": 14,
+    "df": 20.0,
+    "high": -0.30857095034,
+    "low": -0.63684115566,
+    "mean": -0.472706053,
+    "n": 21,
+    "negative": 20
+  }
+}
