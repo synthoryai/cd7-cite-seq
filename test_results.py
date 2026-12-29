@@ -10,6 +10,17 @@ evidence = json.loads((ROOT / "docs/evidence.json").read_text())
 
 
 class TestRelease(unittest.TestCase):
+    def test_integer_signatures(self):
+        from counts import labels_for, EARLY, EXPERIENCED, LINEAGE
+
+        values = {k: np.ones(4, dtype=np.int32) for k in LINEAGE}
+        counts = np.array([[1, 2, 3, 0], [1, 1, 0, 0], [0, 0, 2, 0], [1, 1, 0, 0]])
+        other = np.array([[3, 0, 1, 2], [0, 0, 9, 0], [0, 1, 0, 1], [0, 0, 1, 1]])
+        values.update(dict(zip(EARLY, counts.T)))
+        values.update(dict(zip(EXPERIENCED, other.T)))
+        states = labels_for("CD8", values, np.array([9231, 550, 740, 105601]), "CD7")
+        np.testing.assert_array_equal(states, [-1, 0, 1, -1])
+
     def test_render(self):
         html = (ROOT / "docs/index.html").read_text(encoding="utf8")
         self.assertNotIn("@@", html)

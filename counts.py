@@ -279,20 +279,23 @@ def labels_for(block, rna, depth, focal):
         lineage = cd3 & (mask("CD8A") | mask("CD8B"))
     else:
         raise ValueError(block)
+    # Comparing sums of logs is equivalent to comparing products. The
+    # denominators and signature sizes match. Use arbitrary precision integers
+    # so permutations of the same counts cannot acquire different labels.
+    take = np.flatnonzero(lineage)
+    d = np.maximum(depth[take], 1)
+    assert np.array_equal(d, d.astype(np.int64))
+    d = d.astype(np.int64).astype(object)
     scores = []
     for signature in BLOCKS[block]:
-        m = np.column_stack([rna[g] for g in signature])
-        scores.append(
-            np.where(
-                (m > 0).sum(1) >= 2,
-                np.log1p(1e4 * m / np.maximum(depth[:, None], 1)).mean(1),
-                0,
-            )
-        )
+        m = np.column_stack([rna[g][take] for g in signature])
+        assert len(signature) == 4 and np.array_equal(m, m.astype(np.int64))
+        factors = d[:, None] + 10000 * m.astype(np.int64).astype(object)
+        scores.append(np.where((m > 0).sum(1) >= 2, factors.prod(1), 0))
     a, b = scores
     labels = np.full(len(depth), -1, dtype=np.int8)
-    labels[lineage & (a > b)] = 0
-    labels[lineage & (b > a)] = 1
+    labels[take[a > b]] = 0
+    labels[take[b > a]] = 1
     return labels
 
 
