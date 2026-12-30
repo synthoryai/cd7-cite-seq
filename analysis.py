@@ -42,19 +42,22 @@ def describe(rows):
     return out
 
 
-def summarize(data):
+def summarize(data, progress=None):
     studies = ["GSE314416", "Mule", "Stephenson"]
     records = [data[k]["rows"] for k in studies]
     assert [len(r) for r in records] == [17, 19, 21]
     assert [data[k]["candidates"] for k in studies] == [17, 25, 21]
-    out = {
-        k: dict(
+    out = {}
+    processed = 0
+    for k, z in zip(studies, records):
+        out[k] = dict(
             **describe(z),
             candidates=data[k]["candidates"],
             observations=data[k]["observations"],
         )
-        for k, z in zip(studies, records)
-    }
+        processed += len(z)
+        if progress:
+            progress(processed, sum(map(len, records)))
     for subset in records[1:]:
         for group in sorted(set(r["group"] for r in subset)):
             out[group] = describe([r for r in subset if r["group"] == group])

@@ -4,8 +4,8 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.request import Request, urlopen
 from hashlib import file_digest
-import json, shutil, time, struct, zlib
-from sanger import main as sanger
+import json, time, struct, zlib
+from sanger import assemble, copy_download, verify_asset
 
 ROOT = Path(__file__).resolve().parent
 WORK = ROOT / "work"
@@ -22,10 +22,12 @@ def verify(p, row):
         raise ValueError(f"Unexpected data for {p.name}")
 
 
-def retrieve(args):
+def retrieve(args, progress=None):
     target, row = args
     if target.exists():
         verify(target, row)
+        if progress:
+            progress(target.name, row["bytes"], True)
         return
     tmp = target.with_suffix(".part")
     for i in range(5):
@@ -42,14 +44,15 @@ def retrieve(args):
             ):
                 if span and response.status != 206:
                     raise ValueError("Missing range response")
-                shutil.copyfileobj(response, out, 1024**2)
+                copy_download(response, out, progress, target.name)
             verify(tmp, row)
             tmp.replace(target)
             return
         except (OSError, ValueError) as e:
             if i == 4:
                 raise
-            print("Retrying", target.name, str(e), flush=True)
+            if not progress:
+                print("Retrying", target.name, str(e), flush=True)
             time.sleep(2 ** (i + 1))
 
 
@@ -108,7 +111,7 @@ def unpack_mule(expected_hash):
     return native
 
 
-def fetch():
+def fetch(progress=None, on_ready=None):
     WORK.mkdir(exist_ok=True)
     tasks = [
         (WORK / "GSE314416_RAW.tar", INDEX["GEO"]),
@@ -117,13 +120,17 @@ def fetch():
     ]
     tasks.extend((WORK / k, v) for k, v in INDEX.items() if k.startswith("GSE314416_"))
     with ThreadPoolExecutor(3) as pool:
-        jobs = [pool.submit(retrieve, t) for t in tasks]
-        sanger()
+        jobs = [pool.submit(retrieve, t, progress) for t in tasks]
+        asset = assemble(progress)
         for future in jobs:
             future.result()
+    if on_ready:
+        on_ready()
+    verify_asset(asset, quiet=bool(progress))
     unpack_mule(INDEX["Mule2024_decoded"]["sha256"])
     verify(WORK / INDEX["Stephenson"]["file"], INDEX["Stephenson"])
-    print("All three public inputs verified.")
+    if not progress:
+        print("All three public inputs verified.")
 
 
 if __name__ == "__main__":

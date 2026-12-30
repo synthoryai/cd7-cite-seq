@@ -25,9 +25,19 @@ git diff --exit-code -- docs
 
 This offline analysis after dependency installation recalculates the published estimates from [donor coefficients](coefficients.json) stripped of donor labels and sorted by estimate. It omits the cell-level fit. It compares the results with the public JSON, then rebuilds the figure and CSV from the checked release. Continuous results allow absolute differences up to 1e−7 or relative differences up to 2e−7. Counts and decisions must match exactly.
 
+### Following a run
+
+Run `python reproduce.py --quick` for the offline check or `python reproduce.py` for the public-data run. An interactive terminal shows a live checklist, a ten-block progress bar and elapsed time since the run started. The percentage uses weighted stages, download bytes and donor counts. Redirected output and `--plain` use a line-by-line log.
+
+The quick run checks the bundled files and recalculates the summaries for eligible donors. The full run also distinguishes downloads from cached data, checks sample identities and processes all candidate donors, including people later excluded. The final sample count is the number of eligible donors in both modes.
+
+“Computationally reproduced” appears only after all published result fields match under the stated tolerances and the local report has been built. The percentage counts scalar fields in `docs/evidence.json`, including estimates, counts and decisions. It does not measure scientific confidence. A failed check stops the run and returns a nonzero exit code. The environment label uses `GITHUB_ACTIONS=true` for Actions jobs and shows the local operating system otherwise.
+
+Open `work/index.html` for figures and the report, `work/estimates.csv` for estimates and `work/results.json` for the full recalculation. The separate `python build_page.py` command rebuilds the published copy in `docs/`.
+
 ### Full run
 
-Use Python 3.13 and base R with Rscript on your path. The full run retrieves about 9.2 GB of public CITE-seq data, including a verified byte range from Zenodo. Allow at least 15 GB of free disk and 12 GB RAM. Expect approximately 10 GB of stored files. Rscript is used only to read the two native RDS metadata files.
+Use 64-bit Python 3.13. The Python package pyreadr reads the original GEO metadata directly. The full run retrieves about 9.2 GB of public CITE-seq data, including a verified byte range from Zenodo. Allow at least 15 GB of free disk and 12 GB RAM. Expect approximately 10 GB of stored files.
 
 ```sh
 python reproduce.py

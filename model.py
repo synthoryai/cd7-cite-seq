@@ -67,7 +67,7 @@ def audit_baseline():
     return len(seen)
 
 
-def measure(cohort, raw):
+def measure(cohort, raw, on_donor=None):
     genes, tags, total_rna, total_tag, _, donors, info = raw
     r, a = genes["CD7"], tags["CD7"]
     rt, at = total_rna - r, total_tag - a
@@ -76,10 +76,12 @@ def measure(cohort, raw):
     label = info.get("atlas")
     groups = info.get("site", info.get("donor_recruitment_groups", {}))
     records = []
-    for person in sorted(set(donors)):
+    for i, person in enumerate(sorted(set(donors)), 1):
         base = donors == person
         overlap = calculate_cell_rows(state, r, a, rt, at, base)
         if overlap is None:
+            if on_donor:
+                on_donor(i)
             continue
         mask, bins, shared, n = overlap
         args = state[mask].astype(float), rt[mask], at[mask], a[mask]
@@ -117,24 +119,27 @@ def measure(cohort, raw):
                         state[keep].astype(float), rt[keep], at[keep], a[keep], b[keep]
                     )
         records.append(row)
-    print(
-        cohort,
-        len(set(donors)),
-        len(records),
-        sum(sum(x["cells"]) for x in records),
-        flush=True,
-    )
+        if on_donor:
+            on_donor(i)
+    if not on_donor:
+        print(cohort, len(set(donors)), len(records),
+              sum(sum(x["cells"]) for x in records), flush=True)
     return dict(candidates=len(set(donors)), observations=len(donors), rows=records)
 
 
-def fit():
+def fit(progress=None):
     out = {"empty_baseline_libraries": audit_baseline()}
+    processed = 0
     for k, f in [
         ("GSE314416", read_repeat_baseline),
         ("Mule", read_mule),
         ("Stephenson", atlas),
     ]:
-        out[k] = measure(k, f())
+        if progress:
+            progress(processed, k)
+        on_donor = (lambda i: progress(processed + i, k)) if progress else None
+        out[k] = measure(k, f(), on_donor)
+        processed += out[k]["candidates"]
         (WORK / "coefficients.json").write_text(json.dumps(out, allow_nan=False))
     return out
 

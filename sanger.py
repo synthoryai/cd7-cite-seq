@@ -17,11 +17,21 @@ ATLAS_MD5 = "add2501947c585ea6b6ef7429e4bd9f2"
 PART = 48 * 1024**2
 
 
-def download(start):
+def copy_download(source, output, progress, key):
+    """Report absolute positions so a network retry cannot add duplicate bytes."""
+    while block := source.read(1024**2):
+        output.write(block)
+        if progress:
+            progress(key, output.tell(), False)
+
+
+def download(start, progress=None):
     length = min(PART, SIZE - start)
     stop = start + length - 1
     full = SCRATCH / f"sanger-{start:010}.part"
     if full.is_file() and full.stat().st_size == length:
+        if progress:
+            progress(start, length, True)
         return full
     partial = full.with_suffix(".partial")
     for attempt in range(5):
@@ -44,7 +54,7 @@ def download(start):
                     != f"bytes {start}-{stop}/{SIZE}"
                 ):
                     raise ValueError(f"Unexpected mirror range metadata at {start}")
-                shutil.copyfileobj(response, output, length=1024**2)
+                copy_download(response, output, progress, start)
             if partial.stat().st_size != length:
                 raise OSError(f"Short mirror range at {start}")
             partial.replace(full)
@@ -56,24 +66,32 @@ def download(start):
     raise RuntimeError("Unreachable range download state")
 
 
-def main():
+def assemble(progress=None):
     asset = SCRATCH / "stephenson-verified-source.h5ad"
-    if not asset.exists():
+    if asset.exists():
+        if progress:
+            progress(asset.name, asset.stat().st_size, True)
+    else:
         starts = list(range(0, SIZE, PART))
         with (
             ThreadPoolExecutor(max_workers=8) as pool,
             asset.with_suffix(".assembling").open("wb") as output,
         ):
-            for i, part in enumerate(pool.map(download, starts), start=1):
+            parts = pool.map(lambda start: download(start, progress), starts)
+            for i, part in enumerate(parts, start=1):
                 with part.open("rb") as source:
                     shutil.copyfileobj(source, output, length=1024**2)
                 part.unlink()
-                if i % 10 == 0 or i == len(starts):
+                if not progress and (i % 10 == 0 or i == len(starts)):
                     print(
                         f"Verified release ranges assembled: {i}/{len(starts)}",
                         flush=True,
                     )
         asset.with_suffix(".assembling").replace(asset)
+    return asset
+
+
+def verify_asset(asset, quiet=False):
     if asset.stat().st_size != SIZE:
         raise ValueError("Source size differs from archived release")
     with asset.open("rb") as source:
@@ -96,10 +114,12 @@ def main():
     (OUT / "source-receipt.json").write_text(
         json.dumps(receipt, indent=2) + "\n", encoding="utf-8"
     )
-    print(
-        "Verified the official mirror file against the author-published MD5.",
-        flush=True,
-    )
+    if not quiet:
+        print("Verified the official mirror file against the author-published MD5.", flush=True)
+
+
+def main():
+    verify_asset(assemble())
 
 
 if __name__ == "__main__":
