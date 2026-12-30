@@ -4,7 +4,7 @@
 
 Within shared positive CD7 RNA count bins, experienced-like cells had lower adjusted CD7 staining than early-like cells in 55 of 57 eligible donors. The third cohort repeated the direction but left the size of the difference uncertain.
 
-The first two cohorts met the internally specified joint criterion with a mean of −0.763 log₂ units (95% CI −0.845 to −0.681). In the third cohort 19/21 estimates were negative, but its mean of −0.360 (−0.500 to −0.221) left the −0.30 magnitude criterion inconclusive. The internal plans were described publicly after analysis. Eligibility depended on measured antibody counts. All three cohorts used clone 6B7. This is a measured staining association in a broad CD8 RNA gate. Surface abundance, true transcript levels and mechanism remain unresolved.
+The first two cohorts met the internally specified joint criterion with a mean of −0.763 log₂ units (95% CI −0.845 to −0.681). In the third cohort 19/21 estimates were negative, but its mean of −0.360 (−0.500 to −0.221) left the −0.30 magnitude criterion inconclusive. The internal plans were described publicly after analysis. Eligibility depended on measured antibody counts. All three cohorts used clone 6B7. None of the public datasets reviewed provided an independently calibrated surface-abundance measurement linked to comparable CD7 RNA counts. This is a measured staining association in a broad CD8 RNA gate. Surface abundance, true transcript levels and mechanism remain unresolved.
 
 ## Reproduction
 
