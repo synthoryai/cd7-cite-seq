@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CD7 staining at overlapping RNA counts in CD8-like cells · Synthory</title>
-<meta name="description" content="Cells with an experienced-like RNA profile had lower CD7 antibody signal in 55 of 57 eligible donors. The third cohort reproduced the direction, with greater uncertainty about the size of the difference.">
+<meta name="description" content="Within shared positive CD7 RNA count bins, experienced-like cells had lower adjusted CD7 staining than early-like cells in 55 of 57 eligible donors. The third cohort repeated the direction but left the size of the difference uncertain.">
 <style>
 :root{--ink:#202d27;--quiet:#52615b;--green:#215f50;--rust:#994125;--hair:#cbd2c9;--paper:#f8f7f1;--soft:#e9efe9}
 *{box-sizing:border-box}html{scroll-padding-top:24px}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.59 Arial,sans-serif}
@@ -55,17 +55,27 @@ td{display:flex;justify-content:space-between}td:before{content:attr(data-label)
 
 .controls{flex-wrap:wrap}.controls[hidden]{display:none}.tracks{background:none}.tracks:before{left:var(--ref)}.series strong{font-weight:600}.panel .num{font-size:14px}.panel{margin:17px 0 8px}.panel[hidden]{display:none}.panel .scale{margin-top:14px}.series{overflow-wrap:anywhere}td{gap:14px}code{word-break:break-word}.panel .note{margin-top:6px}li{margin-bottom:9px}h1{overflow-wrap:anywhere}.muted{color:var(--quiet)}
 @media print{.panel[hidden]{display:block}.panel{break-inside:avoid}.controls{display:none}}@media(max-width:420px){.panel .num{justify-content:space-between}.controls button{padding:8px;font-size:13px}.panel .series{gap:4px}}
+
+.receipt{background:#e8f0eb;border-left:4px solid #21624d;padding:16px;margin:18px 0;font:15px/1.6 system-ui;overflow-wrap:anywhere}
+button:focus-visible,a:focus-visible{outline:3px solid #9d4d22;outline-offset:4px}
+.enlarge{font:600 14px system-ui;color:#215743;background:white;border:1px solid;border-radius:5px;padding:8px 12px;cursor:pointer;margin:8px 0}
+dialog{width:min(1150px,94vw);max-width:94vw;box-sizing:border-box;background:#fffefa;color:inherit;border:1px solid #bccec2;padding:clamp(12px,3vw,32px);max-height:92vh;overflow:auto}
+dialog::backdrop{background:#112d25ab}
+dialog figure{min-width:700px;font-size:18px;margin:12px 0}
+dialog .close{position:sticky;left:0;top:0;z-index:4}
+dialog .num,dialog .series,dialog .note{font-size:16px}
+@media print{.enlarge,dialog,.controls{display:none!important}.panel[hidden],#donor[hidden],#plex[hidden]{display:block!important}#plex:before{content:"By plex";font-weight:bold}#donor:before{content:"By donor";font-weight:bold}figure{break-inside:auto}body{print-color-adjust:exact}.receipt{font-size:9pt}}
 </style></head>
 <body>
 <header><strong>Synthory</strong><a href="https://github.com/synthoryai/cd7-cite-seq">View on GitHub ↗</a></header>
 <main>
 <div class="eyebrow">Research note · Cellular immunology · CITE-seq</div>
 <h1>CD7 staining at overlapping RNA counts in CD8-like cells</h1>
-<p class="intro">Cells with an experienced-like RNA profile had lower CD7 antibody signal in 55 of 57 eligible donors. The third cohort reproduced the direction, with greater uncertainty about the size of the difference.</p>
+<p class="intro">Within shared positive CD7 RNA count bins, experienced-like cells had lower adjusted CD7 staining than early-like cells in 55 of 57 eligible donors. The third cohort repeated the direction but left the size of the difference uncertain.</p>
 <nav aria-label="Article sections"><a href="#results">Estimates</a><a href="#checks">Sensitivity analyses</a><a href="#methods">Methods</a><a href="#reproduce">Reproduce</a><a href="#sources">Sources</a></nav>
 <section class="abstract"><h2>Abstract</h2>
 <p><strong>Question</strong><a href="https://pubmed.ncbi.nlm.nih.gov/12594257/">Earlier phenotyping</a> found low CD7 in some effector subsets and memory cells among CD7-high cells. Does the staining difference recur among cells with overlapping measured CD7 RNA counts?</p>
-<p><strong>Methods</strong>We compared two RNA-defined states in baseline blood cells from three studies. Each eligible donor contributed one adjusted contrast. All studies used the same CD7 antibody clone, 6B7.</p>
+<p><strong>Methods</strong>We compared two RNA-defined states in baseline blood cells from three studies. Each eligible donor contributed one adjusted contrast. Donor eligibility depended partly on positive antibody counts. All studies used the same CD7 antibody clone, 6B7.</p>
 <p><strong>Results</strong>All 36 eligible donors in the first two studies had lower adjusted staining in experienced-like cells. Their combined estimate was −0.763 log₂ units (95% CI −0.845 to −0.681). In the third study, 19 of 21 estimates were negative, averaging −0.360 (−0.500 to −0.221).</p>
 <p><strong>Conclusion</strong>The third interval includes the −0.30 study threshold. The magnitude remains inconclusive. Antibody signal alone cannot distinguish fewer surface molecules from altered antibody binding.</p></section>
 <div class="links"><a href="estimates.csv">Estimates · CSV</a><a href="evidence.json">Results · JSON</a><a href="https://github.com/synthoryai/cd7-cite-seq/actions">Reproduction runs ↗</a></div>
@@ -90,12 +100,16 @@ td{display:flex;justify-content:space-between}td:before{content:attr(data-label)
 <h3>Defining the two cell states</h3>
 <p>We required detectable CD3D and CD3E together with CD8A or CD8B. Early-like markers were CCR7, TCF7, LEF1 and SELL. Experienced-like markers were S100A4, CCL5, GZMK and NKG7. A signature needed at least two detected genes for a nonzero score. The higher score assigned the state, with ties excluded. Cells required at least 500 non-CD7 RNA UMIs and 30 antibody UMIs excluding CD7 and controls. The classifier excluded CD7. RNA-defined groups need not correspond to purified cell populations.</p>
 <p>Within a donor, a positive CD7 RNA bin (1, 2, 3–4 or ≥5 UMIs) had to contain at least five cells per state. Donors needed ≥20 cells per state before matching, ≥15 per state after matching and ≥5 with positive CD7 antibody counts in each matched state. This last rule selects on the measured outcome. Zero antibody counts in retained bins stayed in the model.</p>
-<p>The analysis gives donors equal weight within studies and uses fixed weights of 17/36 and 19/36 for the joint mean, with a Welch–Satterthwaite interval. See <a href="https://github.com/synthoryai/cd7-cite-seq/blob/main/METHODS.md">model specification and selection rules</a>.</p>
+<p>The plans were fixed internally before the respective contrasts were examined. This account is retrospective, without public preregistration. The analysis gives donors equal weight within studies and uses fixed weights of 17/36 and 19/36 for the joint mean, with a Welch–Satterthwaite interval. See <a href="https://github.com/synthoryai/cd7-cite-seq/blob/main/METHODS.md">model specification and selection rules</a>.</p>
 <h3>What remains unresolved</h3>
-<p>Observed RNA is a <a href="https://pubmed.ncbi.nlm.nih.gov/34031584/">noisy count</a>. All cohorts used clone 6B7 and may share epitope sensitivity. Adjusting for depth cannot remove all <a href="https://pubmed.ncbi.nlm.nih.gov/35440536/">antibody background</a>. A direct test would require independently calibrated surface abundance linked to sensitive RNA measurements in comparable cells. Noncompeting clones can assess binding sensitivity but cannot establish abundance alone. The result does not establish a mechanism of CD7 regulation.</p></section><section id="reproduce"><h2>Reproduce the analysis</h2>
+<p>Observed RNA is a <a href="https://pubmed.ncbi.nlm.nih.gov/34031584/">noisy count</a>. All cohorts used clone 6B7 and may share epitope sensitivity. See the <a href="https://www.antibodyregistry.org/AB_2800914">GEO panel reagent</a>, <a href="https://doi.org/10.1016/j.immuni.2024.04.009">Mulè Table S5</a> and <a href="https://pmc-oa-opendata.s3.amazonaws.com/PMC8121667.1/41591_2021_1329_MOESM3_ESM.xlsx">Stephenson Supplementary Table 1, row 33</a>. Adjusting for depth cannot remove all <a href="https://pubmed.ncbi.nlm.nih.gov/35440536/">antibody background</a>. A direct test would require independently calibrated surface abundance linked to sensitive RNA measurements in comparable cells. Noncompeting clones can assess binding sensitivity but cannot establish abundance alone. The result does not establish a mechanism of CD7 regulation.</p></section><section id="reproduce"><h2>Reproduce the analysis</h2>
+<p class="note provenance">The <a href="https://github.com/synthoryai/cd7-cite-seq/actions/runs/52642468162">reference run</a> checked the numerical results at <a href="https://github.com/synthoryai/cd7-cite-seq/tree/7cb31d74ef76c6f0b85618649b79a411cd1b0662">7cb31d7</a>. For the current revision, check <a href="https://github.com/synthoryai/cd7-cite-seq/actions/workflows/reproduce.yml">Actions</a> for a successful <code>counts</code> job. Reproducing the calculation uses the same observations. Independent replication requires new participants.</p>
 <p>Use 64-bit Python 3.13. The Python package pyreadr reads the original GEO metadata directly. The full run retrieves about 9.2 GB of public CITE-seq data, including a verified byte range from Zenodo. The full workflow verifies the public downloads and recalculates the estimates. For an offline check after installing Python dependencies, add <code>--quick</code> to the reproduction command to start from the de-identified donor coefficients.</p>
+<p class="note">Commands below use a POSIX shell. See the <a href="https://github.com/synthoryai/cd7-cite-seq/blob/main/README.md">PowerShell instructions</a> for Windows.</p>
 <pre><code>git clone https://github.com/synthoryai/cd7-cite-seq.git
 cd cd7-cite-seq
+python -m venv .venv
+. .venv/bin/activate
 python -m pip install -r requirements.txt
 python reproduce.py
 python build_page.py
@@ -104,7 +118,7 @@ python -m unittest -v</code></pre>
 <section id="sources"><h2>Sources and acknowledgments</h2>
 <ul class="sources">
 <li><a href="https://pubmed.ncbi.nlm.nih.gov/41806833/">Healthy blood cohort</a> · <a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE314416">GSE314416</a>. All 28 original baseline library matrices lacked stored antibody counts. The analysis used 85,045 linked baseline cells from 17 donors in 26 repeat libraries, excluding later visits. <a href="https://www.antibodyregistry.org/AB_2800914">Antibody registry</a>.</li>
-<li><a href="https://pubmed.ncbi.nlm.nih.gov/38697118/">Mulè et al.</a> · <a href="https://doi.org/10.5281/zenodo.10546916">Zenodo release</a>. Participants were selected for vaccine response. Of 26 profiled participants, <a href="https://niaid.github.io/fsc/">25 were released</a> and 19 qualified. The sign count cannot estimate population prevalence.</li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/38697118/">Mulè et al.</a> · <a href="https://doi.org/10.5281/zenodo.10546916">Zenodo release</a>. Participants were selected for vaccine response. One of 26 participants was <a href="https://niaid.github.io/fsc/">withheld under consent terms</a>. Of 25 released, 19 qualified. The sign count cannot estimate population prevalence.</li>
 <li><a href="https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-10026">Stephenson et al.</a> · <a href="https://www.covid19cellatlas.org/index.patient.html">COVID-19 Cell Atlas</a>. From 29 control records we excluded five illness controls and <a href="https://github.com/scCOVID-19/COVIDPBMC/blob/88af16f4b60693185c2f5018436bb87174f2b9da/Cydar/01_fastMNN_ADT.R#L10-L11">two failed antibody samples</a>. Two of the remaining 22 records belonged to the same donor.</li>
 </ul>
 <p class="note">The original studies and data providers made this reanalysis possible. Synthory is responsible for the calculations and interpretation. This research note has undergone internal computational checks and specialist AI review. It has not undergone external human peer review.</p></section>
@@ -119,5 +133,31 @@ function show(id){
 }
 group.hidden=false;show(views[0].id);
 group.addEventListener('click',e=>{if(e.target.dataset.view)show(e.target.dataset.view)});
+</script>
+<script>
+(() => {
+ const chart=document.querySelector('figure');
+ if(!chart || typeof HTMLDialogElement==='undefined')return;
+ const open=document.createElement('button');
+ open.className='enlarge'; open.type='button'; open.textContent='Enlarge figure';
+ const modal=document.createElement('dialog');
+ modal.setAttribute('aria-label','Enlarged figure');
+ const close=open.cloneNode();close.classList.add('close');close.textContent='Close figure';
+ chart.after(open);document.body.append(modal);
+ open.onclick=()=>{
+  const copy=chart.cloneNode(true);
+  copy.querySelectorAll('.controls,[hidden]').forEach(el=>el.remove());
+  const selected=chart.querySelector('[aria-pressed=true]');
+  for(const el of [copy,...copy.querySelectorAll('[id]')])if(el.id)el.id='large-'+el.id;
+  for(const el of [copy,...copy.querySelectorAll('[aria-labelledby]')]){
+   if(el.hasAttribute('aria-labelledby'))el.setAttribute('aria-labelledby',el.getAttribute('aria-labelledby').split(' ').map(id=>'large-'+id).join(' '));
+  }
+  modal.replaceChildren(close);
+  if(selected)modal.append(' '+selected.textContent);
+  modal.append(copy);modal.showModal();modal.scrollTo(0,0);close.focus();
+ };
+ close.onclick=()=>modal.close();
+ modal.onclose=()=>{modal.replaceChildren();open.focus()};
+})();
 </script>
 </body></html>

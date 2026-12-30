@@ -2,9 +2,9 @@
 
 [Interactive research note](https://synthoryai.github.io/cd7-cite-seq/) · [Analysis specification](METHODS.md) · [Estimates](docs/estimates.csv) · [Complete results](docs/evidence.json) · [Reproduction checks](https://github.com/synthoryai/cd7-cite-seq/actions)
 
-Cells with an experienced-like RNA profile had lower CD7 antibody signal in 55 of 57 eligible donors. The third cohort reproduced the direction, with greater uncertainty about the size of the difference.
+Within shared positive CD7 RNA count bins, experienced-like cells had lower adjusted CD7 staining than early-like cells in 55 of 57 eligible donors. The third cohort repeated the direction but left the size of the difference uncertain.
 
-The first two cohorts met the prespecified joint criterion with a mean of −0.763 log₂ units (95% CI −0.845 to −0.681). In the third cohort 19/21 estimates were negative, but its mean of −0.360 (−0.500 to −0.221) left the −0.30 magnitude criterion inconclusive. All three used clone 6B7. This is a measured staining association in a broad CD8 RNA gate. Surface abundance, true transcript levels and mechanism remain unresolved.
+The first two cohorts met the internally specified joint criterion with a mean of −0.763 log₂ units (95% CI −0.845 to −0.681). In the third cohort 19/21 estimates were negative, but its mean of −0.360 (−0.500 to −0.221) left the −0.30 magnitude criterion inconclusive. The internal plans were described publicly after analysis. Eligibility depended on measured antibody counts. All three cohorts used clone 6B7. This is a measured staining association in a broad CD8 RNA gate. Surface abundance, true transcript levels and mechanism remain unresolved.
 
 ## Reproduction
 
@@ -49,3 +49,23 @@ git diff --exit-code -- docs
 The full workflow verifies the [GEO, Zenodo and Cell Atlas releases](inputs.json), recreates barcode joins and qualifications, fits each donor twice by different linear algebra procedures and compares all 57 rows with the release. The third-cohort full run requires HTTPS byte-range support on the Sanger mirror. Downloaded studies and intermediates remain under the ignored work/ folder. The recalculated results are in work/results.json. A rerun rechecks cached downloads. If a data host is unavailable, try again later. Investigate a failed checksum before considering any new release.
 
 The automated job checks the intermediate-data analysis on every push. A separate job runs the full count reconstruction. See [sources and decisions](METHODS.md). The original investigators and participants made this secondary analysis possible. Respect the source repositories’ usage conditions. This study is for research only.
+
+## Full run in PowerShell
+
+The quick mode takes seconds after setup and runs offline with 1 GB free for outputs and 2 GB RAM. Budget several minutes for a full 9.2 GB run, depending on the network. Allow 15 GB free and 12 GB RAM. These are planning estimates. No credentials are needed for the study downloads.
+
+```powershell
+git clone https://github.com/synthoryai/cd7-cite-seq.git
+Set-Location cd7-cite-seq
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe reproduce.py
+.\.venv\Scripts\python.exe -m unittest -v
+.\.venv\Scripts\python.exe build_page.py
+git diff --exit-code -- docs
+Start-Process .\work\index.html
+```
+
+The terminal shows elapsed time and progress weighted by stage. Use `--plain` for a log. The recalculated report links to local CSV and JSON results. The separate `docs/` build is the public release. Check the revision and any local changes in the run receipt.
+
+The [reference calculation](https://github.com/synthoryai/cd7-cite-seq/actions/runs/52642468162) ran at [7cb31d7](https://github.com/synthoryai/cd7-cite-seq/tree/7cb31d74ef76c6f0b85618649b79a411cd1b0662). For later commits, open [Actions](https://github.com/synthoryai/cd7-cite-seq/actions/workflows/reproduce.yml) and verify the full `counts` job at the matching revision.

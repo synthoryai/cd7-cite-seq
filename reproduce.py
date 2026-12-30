@@ -2,9 +2,7 @@
 
 import argparse
 import json
-import math
-import os
-import platform
+import receipt
 import sys
 from threading import Lock
 
@@ -112,22 +110,7 @@ def run(quick, progress):
 
 
 def compare(actual, reference, path="results"):
-    """Check the entire structure, returning the number of matched scalar fields."""
-    if isinstance(reference, dict):
-        assert actual.keys() == reference.keys(), path
-        return sum(compare(actual[k], v, path + "." + k) for k, v in reference.items())
-    if isinstance(reference, list):
-        assert len(actual) == len(reference), path
-        return sum(
-            compare(a, b, path + f"[{i}]")
-            for i, (a, b) in enumerate(zip(actual, reference, strict=True))
-        )
-    if isinstance(reference, float):
-        if not math.isclose(actual, reference, rel_tol=2e-7, abs_tol=1e-7):
-            raise ValueError(f"{path} changed: {actual} versus {reference}")
-    else:
-        assert actual == reference, path
-    return 1
+    return receipt.compare(actual, reference, path, atol=1e-7, rtol=2e-7)
 
 
 def reproduce(quick, progress):
@@ -135,22 +118,18 @@ def reproduce(quick, progress):
     if not __debug__:
         raise RuntimeError("Assertions must be enabled")
     results, donors = run(quick, progress)
-    reference = json.loads((ROOT / "docs/evidence.json").read_text())
+    reference = receipt.load(ROOT / "docs/evidence.json")
     matched = compare(results, reference)
     progress.advance(f"{matched} fields")
     from build_page import main as build_report
 
     build_report(WORK, results)
-    progress.advance()
-    actions = os.getenv("GITHUB_ACTIONS", "").lower() == "true"
-    progress.summary([
-        ("Verification level", "Intermediate-data reproduction" if quick else "Cell-level reproduction"),
-        ("Data source", "Bundled donor coefficients" if quick else "NCBI GEO, Zenodo, COVID-19 Cell Atlas"),
-        ("Samples", f"{donors} eligible donors"),
-        ("Matched results", f"100% ({matched} published fields)"),
-        ("Execution environment", "GitHub Actions" if actions else f"Local ({platform.system()})"),
-        ("Report", "work/index.html"),
-    ])
+    receipt.finish(
+        progress, WORK,
+        "Intermediate-data reproduction" if quick else "Cell-level reproduction",
+        "Bundled donor coefficients" if quick else "NCBI GEO, Zenodo, COVID-19 Cell Atlas",
+        f"{donors} eligible donors", matched,
+    )
 
 
 def main():

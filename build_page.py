@@ -92,7 +92,7 @@ def results(data=data):
     )
     charts += panel(
         "checksView",
-        "Stephenson only. Sites, a one-count restriction and atlas subsets are exploratory. Donors overlap across rows.",
+        "Stephenson only. Experienced-like minus early-like staining, log₂(1 + antibody count). The dashed line marks −0.30. Site, one-count and atlas subsets are exploratory with overlapping donors and pointwise 95% intervals.",
         [-1.2, -0.9, -0.6, -0.3, 0],
         -0.3,
         [line(k) for k in list(labels)[3:9]],
